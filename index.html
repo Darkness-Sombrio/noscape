@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Página de Terror - plantilla</title>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;600;800&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <section class="portada">
+        <!-- Fondo: reemplaza la ruta con tu imagen de fondo terrorífica -->
+        <div id="fondo-portada" style="background-image:url('images/tu-fondo.jpg')"></div>
+
+        <div class="niebla"></div>
+        <div class="particulas" aria-hidden="true"></div>
+
+        <div class="contenido-portada">
+            <div class="contenido-caja">
+                <h1 class="titulo glitch" data-text="NO ESCAPE">NO ESCAPE</h1>
+                <p class="subtitulo texto-editable">Cuidado atras</p>
+                <p class="texto-editable">El juego está pensado principalmente para jóvenes y adultos de entre 15 y 30
+                    años que disfruten de experiencias de exploración y suspenso. Se busca atraer a jugadores que
+                    disfruten de la tensión y la incertidumbre, así como de retos que
+                    pongan a prueba su capacidad de observación y rapidez para tomar decisiones. </p>
+                <div style="margin-top:18px">
+                    <a href="sonido.mp3" class="boton-accion" onclick="reproducirSonido();return false">Cuidado</a>
+                </div>
+            </div>
+
+            <aside class="panel-lateral">
+                <div class="tarjeta">
+                    <!-- Imagen pequeña: reemplaza la ruta con tu imagen -->
+                    <div class="imagen-tarjeta" style="background-image:url('images/thumbnail1.jpg')"></div>
+                    <div class="contenido-tarjeta">
+                        <strong class="texto-editable">Laberinto</strong>
+                        <small class="texto-editable"></small>
+                    </div>
+                </div>
+
+                <div class="tarjeta">
+                    <div class="imagen-tarjeta" style="background-image:url('Llave.png')"></div>
+                    <div class="contenido-tarjeta">
+                        <strong class="texto-editable">Llave</strong>
+                        <small class="texto-editable">Deberas encontrarla para salir</small>
+                    </div>
+                </div>
+
+                <div class="tarjeta">
+                    <div class="imagen-tarjeta" style="background-image:url('images/thumbnail3.jpg')"></div>
+                    <div class="contenido-tarjeta">
+                        <strong class="texto-editable">Personaje</strong>
+                        <small class="texto-editable"></small>
+                    </div>
+                </div>
+
+            </aside>
+        </div>
+    </section>
+
+    <!-- Sección adicional donde puedes añadir más contenido editable -->
+    <section style="padding:28px 20px;max-width:1100px;margin:18px auto;">
+        <div class="fila">
+            <div class="columna contenido-caja">
+                <h3 class="titulo-h3">Historia</h3>
+                <p class="texto-editable">El jugador despierta en un laberinto oscuro y desconocido, sin recordar cómo
+                    llegó allí. A medida que avanza, percibe que algo lo persigue. Su objetivo es encontrar la salida
+                    antes de ser atrapado, recorriendo pasillos y enfrentando la
+                    tensión que genera el entorno oscuro y misterioso..</p>
+            </div>
+            <div class="columna contenido-caja">
+                <h3 class="titulo-h3">Galería</h3>
+                <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px">
+                    <div class="tarjeta" style="padding:0;height:120px;align-items:stretch">
+                        <div class="imagen-tarjeta"
+                            style="width:100%;height:100%;border-radius:8px;background-image:url('miedo.jpeg')"></div>
+                    </div>
+                    <div class="tarjeta" style="padding:0;height:120px;align-items:stretch">
+                        <div class="imagen-tarjeta"
+                            style="width:100%;height:100%;border-radius:8px;background-image:url('image.png')"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Panel de Tareas -->
+    <div id="panelTareas" class="panel-tareas" aria-hidden="true">
+        <h4>Lista de Tareas</h4>
+        <div class="item-tarea">
+            <div class="izquierda">
+                <div class="casilla"></div>
+                <div>Encontrar la llave</div>
+            </div>
+            <button class="boton-icono" onclick="editarTarea(this)"
+                style="width:30px;height:30px;font-size:12px">✎</button>
+        </div>
+        <div class="item-tarea">
+            <div class="izquierda">
+                <div class="casilla"></div>
+                <div>Sobrevivir</div>
+            </div>
+            <button class="boton-icono" onclick="editarTarea(this)"
+                style="width:30px;height:30px;font-size:12px">✎</button>
+        </div>
+    </div>
+
+    <!-- Footer: barrita de tareas -->
+    <footer class="barra-tareas" role="toolbar" aria-label="Barra de tareas">
+        <div class="izquierda">
+            <button class="boton-icono" title="Abrir tareas" id="alternarTareas">
+                <!-- icono lista fantasma -->
+                <i class='bx bxs-ghost' style="font-size: 20px;"></i>
+            </button>
+            <div>
+                <div class="titulo">Terror/Suspenso</div>
+
+            </div>
+        </div>
+
+        <div style="margin-left:auto;display:flex;gap:10px;align-items:center">
+            <button class="boton-icono" title="Oscurecer fondo" id="alternarLuces">
+                <i class='bx bxs-low-vision' style="font-size: 20px;"></i>
+            </button>
+            <div style="font-size:13px;color:var(--muted);padding-right:8px">© NO ESCAPE</div>
+        </div>
+    </footer>
+
+
+    <audio id="efecto-sonido" src="sonido.mp3" preload="auto"></audio>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

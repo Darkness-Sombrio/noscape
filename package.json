@@ -1,0 +1,17 @@
+{
+  "name": "pagina-terror",
+  "version": "1.0.0",
+  "description": "Proyecto integrador página de terror",
+  "main": "js/script.js",
+  "scripts": {
+    "start": "echo 'Abriendo index.html...'",
+    "test": "jest"
+  },
+  "author": "Estudiante",
+  "license": "ISC",
+  "dependencies": {},
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  }
+}
